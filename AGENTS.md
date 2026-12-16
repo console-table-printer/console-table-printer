@@ -41,6 +41,7 @@ Use Yarn for this repository.
 ```bash
 yarn
 yarn build
+yarn typecheck
 yarn test
 yarn test:coverage
 yarn lint
@@ -78,10 +79,10 @@ The high-level flow is:
 Important behavior:
 
 - Columns can be provided explicitly, inferred from row keys, or added later.
-- `defaultColumnOptions` applies when raw columns are converted to internal columns, including inferred columns and computed columns.
+- `defaultColumnOptions` applies when raw columns are converted to internal columns, including inferred columns and computed columns. For inferred and explicit columns the column's own options win; for computed columns the defaults currently override them (spread order in `createComputedColumnsIfNecessary`).
 - `computedColumns` are created during render. The code guards against duplicate computed columns when rendering multiple times.
 - Sorting and filtering happen during render and replace `table.rows` with the processed row array.
-- Column transforms affect rendered values and column width calculation, but `renderRow` deep-clones the row so transforms do not mutate original row data.
+- Column transforms affect rendered values and column width calculation, and `transformRow` shallow-copies the row and its `text`, so replacing a value does not mutate the original row data.
 - `shouldDisableColors` replaces the color map with `{}`, which leaves rendered text uncolored.
 - `charLength` lets callers override width calculations for specific characters before falling back to `simple-wcswidth`.
 
@@ -185,7 +186,7 @@ If snapshots are new or intentionally changed, run the targeted test first, insp
 
 ## Packaging And Release
 
-The package publishes only `dist` via the `files` field, but npm package contents also include standard metadata such as `package.json`, `README.md`, and `LICENSE`.
+The package publishes only `dist` via the `files` field, but npm package contents also include standard metadata such as `package.json`, `README.md`, and `LICENSE`. Agent files (`AGENTS.md`, `CLAUDE.md`) are therefore not packaged; keep them out of `files`.
 
 CI validates:
 
@@ -199,6 +200,8 @@ Releases are handled by semantic-release on `master`. Commit messages drive vers
 
 ## Common Pitfalls
 
+- In `table-pre-processors.ts` the helper names are swapped: `enableColumnsIfNecessary` applies `disabledColumns`, and `disableColumnsIfNecessary` applies `enabledColumns`.
+- `.eslintrc.js` and `.eslintrc.json` are legacy files; lint rules live in `eslint.config.js`. There is no `.husky/` directory, so do not rely on `.huskyrc.json` hooks running with Husky 9.
 - Render calls mutate internal state. Be careful with changes to sorting, filtering, computed columns, enabled/disabled columns, or column widths.
 - Width calculations must account for ANSI codes and wide characters. Use `findWidthInConsole` rather than plain `.length`.
 - `maxLen` does not blindly truncate; it constrains wrapping while ensuring the largest word can still fit.
@@ -215,6 +218,7 @@ For code changes, usually run:
 
 ```bash
 yarn build
+yarn typecheck
 yarn test
 yarn lint
 ```
