@@ -5,7 +5,7 @@ exports[`Testing alignment functionality and verifying the output should handle 
 │ special-col │
 ├─────────────┤
 │  👋 Hello!  │
-│   ⭐ Star    │
+│   ⭐ Star   │
 │ 🎉 Party 🎈 │
 └─────────────┘"
 `;

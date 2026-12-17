@@ -62,6 +62,6 @@
   },
   "homepage": "https://console-table.netlify.app",
   "dependencies": {
-    "simple-wcswidth": "^1.1.2"
+    "simple-wcswidth": "^1.2.0"
   }
 }

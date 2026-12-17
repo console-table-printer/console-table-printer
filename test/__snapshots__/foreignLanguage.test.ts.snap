@@ -46,7 +46,7 @@ exports[`Foreign Language and Special Character Support should handle mixed text
 ├──────────┼───────────────────────┼───────┤
 │[37m [0m[37mGreeting[0m │[37m [0m[37mHello 你好 안녕하세요[0m │[37m [0m[37m   👋[0m │
 │[37m [0m[37m    Food[0m │[37m [0m[37m         寿司 🍣 초밥[0m │[37m [0m[37m   🍱[0m │
-│[37m [0m[37m Weather[0m │[37m [0m[37m          晴れ ☀️ 맑음[0m │[37m [0m[37m   🌤[0m │
+│[37m [0m[37m Weather[0m │[37m [0m[37m          晴れ ☀️ 맑음[0m │[37m [0m[37m    🌤[0m │
 └──────────┴───────────────────────┴───────┘"
 `;
 

@@ -44,25 +44,25 @@ exports[`Testing transform functionality and verifying the output should verify 
 `;
 
 exports[`Testing transform functionality and verifying the output should verify transform with boolean values 1`] = `
-"┌───────────────┬───────────┐
-│       feature │  enabled  │
-├───────────────┼───────────┤
+"┌───────────────┬────────────┐
+│       feature │  enabled   │
+├───────────────┼────────────┤
 │     Dark Mode │   ✅ Yes   │
 │ Notifications │   ❌ No    │
 │     Auto-save │   ✅ Yes   │
 │ Beta Features │ ❓ Unknown │
-└───────────────┴───────────┘"
+└───────────────┴────────────┘"
 `;
 
 exports[`Testing transform functionality and verifying the output should verify transform with conditional logic 1`] = `
-"┌────────────────┬───────┬────────────┐
-│    description │ value │   category │
-├────────────────┼───────┼────────────┤
+"┌────────────────┬───────┬─────────────┐
+│    description │ value │    category │
+├────────────────┼───────┼─────────────┤
 │ Negative value │  -5   │ ❌ Negative │
 │     Zero value │   0   │     ⚪ Zero │
 │ Small positive │   3   │    ✅ Small │
-│ Large positive │  100  │   🔵 Large │
-└────────────────┴───────┴────────────┘"
+│ Large positive │  100  │    🔵 Large │
+└────────────────┴───────┴─────────────┘"
 `;
 
 exports[`Testing transform functionality and verifying the output should verify transform with empty and whitespace strings 1`] = `

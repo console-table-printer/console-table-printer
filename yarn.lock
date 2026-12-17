@@ -5058,10 +5058,10 @@ sigstore@^5.0.0:
     "@sigstore/tuf" "^5.0.1"
     "@sigstore/verify" "^4.1.5"
 
-simple-wcswidth@^1.1.2:
-  version "1.1.2"
-  resolved "https://registry.yarnpkg.com/simple-wcswidth/-/simple-wcswidth-1.1.2.tgz#66722f37629d5203f9b47c5477b1225b85d6525b"
-  integrity sha512-j7piyCjAeTDSjzTSQ7DokZtMNwNlEAyxqSZeCS+CXH7fJ4jx3FuJ/mTW3mE+6JLs4VJBbcll0Kjn+KXI5t21Iw==
+simple-wcswidth@^1.2.0:
+  version "1.2.0"
+  resolved "https://registry.yarnpkg.com/simple-wcswidth/-/simple-wcswidth-1.2.0.tgz#c8b92a99681ac5ce304726032d5ebe0177075f89"
+  integrity sha512-QzUC2MdeVEa7d2BLoYAsjv8j/+dmMWvNVw4qKcM3CsxCyM2X2aW3pz/4MM4L+bcQ+2H5h7CwB3CoVi3+kASxsw==
 
 skin-tone@^2.0.0:
   version "2.0.0"
