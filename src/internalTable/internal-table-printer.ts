@@ -13,6 +13,7 @@ import {
 import {
   cellText,
   createHeaderAsRow,
+  sanitizeText,
   createRow,
   getWidthLimitedColumnsArray,
   renderTableHorizontalBorders,
@@ -158,7 +159,7 @@ const renderTableTitle = (table: TableInternal): string[] => {
   };
 
   const titleWithPadding = textWithPadding(
-    table.title as string,
+    sanitizeText(table.title as string),
     DEFAULT_HEADER_ALIGNMENT,
     getTableWidth()
   );

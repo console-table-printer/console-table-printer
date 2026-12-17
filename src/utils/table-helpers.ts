@@ -14,6 +14,14 @@ import {
 
 const max = (a: number, b: number) => Math.max(a, b);
 
+// strips C0/C1 control chars (ESC, BEL, ...) from raw input so it cannot inject terminal sequences;
+// \r\n and \r become \n for multiline cells. Applied to input only, so transform output can still color.
+// shortcut: raw ANSI in input values is stripped too, use a column transform to add colors
+// eslint-disable-next-line no-control-regex
+const CONTROL_CHARS = /[\x00-\x09\x0b-\x1f\x7f-\x9f]/g;
+export const sanitizeText = (text: string): string =>
+  text.replace(/\r\n?/g, '\n').replace(CONTROL_CHARS, '');
+
 // takes any input that is given by user and converts to string
 export const cellText = (text: CellValue): string =>
   text === undefined || text === null ? '' : `${text}`;
@@ -108,7 +116,10 @@ export const findLenOfColumn = (
     // if others cant fit find the max word length so that at least the table can be printed
     length = max(
       length,
-      max(column.maxLen, biggestWordInSentence(columnTitle, charLength))
+      max(
+        column.maxLen,
+        biggestWordInSentence(sanitizeText(columnTitle), charLength)
+      )
     );
     length = rows.reduce(
       (acc, row) =>
@@ -124,7 +135,10 @@ export const findLenOfColumn = (
     return length;
   }
 
-  length = max(length, findWidthInConsole(columnTitle, charLength));
+  length = max(
+    length,
+    findWidthInConsole(sanitizeText(columnTitle), charLength)
+  );
 
   rows.forEach((row) => {
     length = max(
@@ -158,7 +172,7 @@ export const createHeaderAsRow = (
   const headerColor: COLOR = DEFAULT_HEADER_FONT_COLOR;
   const row: Row = createRowFn(headerColor, {}, false);
   columns.forEach((column) => {
-    row.text[column.name] = column.title;
+    row.text[column.name] = sanitizeText(column.title);
   });
   return row;
 };
