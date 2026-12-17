@@ -13,8 +13,9 @@ import {
 import {
   cellText,
   createHeaderAsRow,
-  sanitizeText,
   createRow,
+  sanitizeInput,
+  sanitizeText,
   getWidthLimitedColumnsArray,
   renderTableHorizontalBorders,
 } from '../utils/table-helpers';
@@ -107,16 +108,10 @@ const transformRow = (row: Row, columns: Column[]): Row => {
     ...row,
     text: { ...row.text },
   };
-  const transforms: Dictionary = {};
-  columns
-    .filter((c) => {
-      return !!c.transform;
-    })
-    .forEach((c) => {
-      transforms[c.name] = c.transform;
-    });
-  Object.keys(transforms).forEach((t) => {
-    transformedRow.text[t] = transforms[t](transformedRow.text[t]);
+  columns.forEach((c) => {
+    transformedRow.text[c.name] = c.transform
+      ? c.transform(sanitizeInput(row.text[c.name]))
+      : sanitizeText(cellText(row.text[c.name]));
   });
   return transformedRow;
 };

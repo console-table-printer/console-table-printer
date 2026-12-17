@@ -20,7 +20,6 @@ import {
   createColumFromOnlyName,
   createRow,
   RowOptions,
-  sanitizeText,
 } from '../utils/table-helpers';
 import { rawColumnToInternalColumn } from './input-converter';
 import { renderTable } from './internal-table-printer';
@@ -156,16 +155,10 @@ class TableInternal {
 
   addRow(text: Dictionary, options?: RowOptions) {
     this.createColumnFromRow(text);
-    const sanitized = Object.fromEntries(
-      Object.entries(text).map(([k, v]) => [
-        k,
-        typeof v === 'string' ? sanitizeText(v) : v,
-      ])
-    );
     this.rows.push(
       createRow(
         options?.color || DEFAULT_ROW_FONT_COLOR,
-        sanitized,
+        text,
         options?.separator !== undefined ? options.separator : this.rowSeparator
       )
     );
