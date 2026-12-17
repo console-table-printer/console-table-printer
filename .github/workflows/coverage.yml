@@ -9,16 +9,16 @@
 # This helps maintain high code quality by ensuring adequate test coverage
 # and provides visibility into which parts of the codebase are well-tested.
 #
-# Triggers: Push to master, pull requests to master
+# Triggers: Push to main, pull requests to main
 # Requires: CODECOV_TOKEN secret for uploading to Codecov
 
 name: Code Coverage
 
 on:
   push:
-    branches: [master]
+    branches: [main]
   pull_request:
-    branches: [master]
+    branches: [main]
 
 jobs:
   coverage:
