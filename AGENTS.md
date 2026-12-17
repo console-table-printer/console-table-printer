@@ -196,7 +196,7 @@ CI validates:
 - The package can be installed and consumed from a fresh project.
 - Type declarations resolve from `dist/index.d.ts`.
 
-Releases are handled by semantic-release on `master`. Commit messages drive versioning. The release job builds, tests, generates changelog entries, publishes to npm, and creates GitHub releases.
+Releases are handled by semantic-release on `main`. Commit messages drive versioning. The release job builds, tests, generates changelog entries, publishes to npm, and creates GitHub releases.
 
 ## Common Pitfalls
 

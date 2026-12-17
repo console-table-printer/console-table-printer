@@ -13,14 +13,14 @@
 # - Create GitHub releases
 # - Publish to npm with proper security attestations
 #
-# Triggers: Push to master branch
+# Triggers: Push to main branch
 # Requires: NPM_TOKEN secret for npm publishing
 
 name: Release
 on:
   push:
     branches:
-      - master
+      - main
 
 jobs:
   release:

@@ -10,15 +10,15 @@
 #
 # This ensures backward compatibility and that the package works for users on different Node.js versions.
 #
-# Triggers: Push to master, pull requests to master
+# Triggers: Push to main, pull requests to main
 
 name: Test All Node.js Versions
 
 on:
   push:
-    branches: [master]
+    branches: [main]
   pull_request:
-    branches: [master]
+    branches: [main]
 
 jobs:
   build:

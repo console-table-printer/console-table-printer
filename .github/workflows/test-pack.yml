@@ -10,15 +10,15 @@
 # - Tests package installation and import functionality
 # - Verifies TypeScript types work correctly
 #
-# Triggers: Push to master, pull requests to master, manual dispatch
+# Triggers: Push to main, pull requests to main, manual dispatch
 
 name: Test Package Packing
 
 on:
   push:
-    branches: [master]
+    branches: [main]
   pull_request:
-    branches: [master]
+    branches: [main]
   workflow_dispatch:
 
 jobs:

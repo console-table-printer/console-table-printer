@@ -6,13 +6,13 @@
 #
 # These checks help maintain code quality and consistency across the project.
 #
-# Triggers: Push to master, pull requests (opened, synchronize, reopened)
+# Triggers: Push to main, pull requests (opened, synchronize, reopened)
 
 name: Code Quality
 
 on:
   push:
-    branches: [master]
+    branches: [main]
   pull_request:
     types: [opened, synchronize, reopened]
 
