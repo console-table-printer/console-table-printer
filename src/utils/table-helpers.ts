@@ -30,16 +30,25 @@ export const sanitizeInput = (text: CellValue): CellValue =>
 export const cellText = (text: CellValue): string =>
   text === undefined || text === null ? '' : `${text}`;
 
-// runs a column transform; objects and arrays are stringified by transforms, so their output is cleaned,
-// while primitive output is never sanitized, so transforms can still color
+// strips control chars but keeps SGR color codes (ESC [ ... m), so transform colors survive
+const stripControlKeepColors = (text: string): string =>
+  text.replace(
+    // eslint-disable-next-line no-control-regex
+    /(\x1b\[[\d;]*m)|[\x00-\x09\x0b-\x1f\x7f-\x9f]/g,
+    (m, sgr) => sgr ?? ''
+  );
+
+// runs a column transform; object and array cells are stringified by transforms, so their output
+// is cleaned (colors kept), while primitive output is untouched
 export const transformCell = (
   text: CellValue,
   transform: Valuetransform
 ): CellValue => {
   const out = transform(sanitizeInput(text));
-  return typeof text === 'object' && text !== null
-    ? sanitizeText(`${out}`)
-    : out;
+  if (typeof text !== 'object' || text === null || out == null) {
+    return out;
+  }
+  return stripControlKeepColors(`${out}`);
 };
 
 // evaluate cell text with defined transform

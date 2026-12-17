@@ -1,6 +1,6 @@
 import TableInternal from '../internalTable/internal-table';
 import { renderTable } from '../internalTable/internal-table-printer';
-import { evaluateCellText, sanitizeText } from './table-helpers';
+import { evaluateCellText, sanitizeText, transformCell } from './table-helpers';
 
 describe('sanitizeText', () => {
   it('strips ESC, BEL and C1 controls but keeps newlines', () => {
@@ -27,5 +27,14 @@ describe('render-time sanitizing', () => {
     expect(evaluateCellText('x', () => '\x1b[31mred\x1b[0m')).toBe(
       '\x1b[31mred\x1b[0m'
     );
+  });
+
+  it('keeps colors but drops other controls for object cell transforms', () => {
+    const out = transformCell(['x'], () => '\x1b[2K\x1b[31mred\x1b[0m');
+    expect(out).toBe('[2K\x1b[31mred\x1b[0m');
+  });
+
+  it('passes nullish transform results through for object cells', () => {
+    expect(transformCell({}, () => undefined)).toBeUndefined();
   });
 });
