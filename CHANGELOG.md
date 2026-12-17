@@ -1,3 +1,9 @@
+## [2.16.2](https://github.com/console-table-printer/console-table-printer/compare/v2.16.1...v2.16.2) (2026-12-17)
+
+### Bug Fixes
+
+* bump simple-wcswidth to 1.2.0 for better emoji widths ([#643](https://github.com/console-table-printer/console-table-printer/issues/643)) ([ce1c388](https://github.com/console-table-printer/console-table-printer/commit/ce1c38891758989ba30835e4900b10ef450774ab))
+
 ## [2.16.1](https://github.com/console-table-printer/console-table-printer/compare/v2.16.0...v2.16.1) (2026-06-08)
 
 
