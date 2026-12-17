@@ -14,8 +14,8 @@ import {
   cellText,
   createHeaderAsRow,
   createRow,
-  sanitizeInput,
   sanitizeText,
+  transformCell,
   getWidthLimitedColumnsArray,
   renderTableHorizontalBorders,
 } from '../utils/table-helpers';
@@ -110,7 +110,7 @@ const transformRow = (row: Row, columns: Column[]): Row => {
   };
   columns.forEach((c) => {
     transformedRow.text[c.name] = c.transform
-      ? c.transform(sanitizeInput(row.text[c.name]))
+      ? transformCell(row.text[c.name], c.transform)
       : sanitizeText(cellText(row.text[c.name]));
   });
   return transformedRow;

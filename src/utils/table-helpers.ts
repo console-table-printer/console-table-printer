@@ -16,7 +16,7 @@ const max = (a: number, b: number) => Math.max(a, b);
 
 // strips C0/C1 control chars (ESC, BEL, ...) from displayed input so it cannot inject terminal sequences;
 // \r\n and \r become \n for multiline cells. Transform output is never sanitized, so it can still color.
-// shortcut: transforms receive non-string values unsanitized, objects stringified by a transform are not cleaned
+// shortcut: transforms receive object values unsanitized, so their output is cleaned instead of colored
 // eslint-disable-next-line no-control-regex
 const CONTROL_CHARS = /[\x00-\x09\x0b-\x1f\x7f-\x9f]/g;
 export const sanitizeText = (text: string): string =>
@@ -30,13 +30,25 @@ export const sanitizeInput = (text: CellValue): CellValue =>
 export const cellText = (text: CellValue): string =>
   text === undefined || text === null ? '' : `${text}`;
 
+// runs a column transform; objects and arrays are stringified by transforms, so their output is cleaned,
+// while primitive output is never sanitized, so transforms can still color
+export const transformCell = (
+  text: CellValue,
+  transform: Valuetransform
+): CellValue => {
+  const out = transform(sanitizeInput(text));
+  return typeof text === 'object' && text !== null
+    ? sanitizeText(`${out}`)
+    : out;
+};
+
 // evaluate cell text with defined transform
 export const evaluateCellText = (
   text: CellValue,
   transform?: Valuetransform
 ): string =>
   transform
-    ? `${transform(sanitizeInput(text))}`
+    ? `${transformCell(text, transform)}`
     : sanitizeText(cellText(text));
 
 export interface RowOptionsRaw {
