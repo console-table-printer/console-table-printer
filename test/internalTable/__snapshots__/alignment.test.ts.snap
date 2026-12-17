@@ -5,8 +5,8 @@ exports[`Testing column alignment should handle alignment with Unicode and emoji
 │[37m [0m[01mleftEmoji[0m │[37m [0m[01mcenterUnicode[0m │[37m [0m[01mrightMixed[0m │
 ├───────────┼───────────────┼────────────┤
 │[37m [0m[33m👋 Hello [0m │[37m [0m[36m    ♠♣♥♦     [0m │[37m [0m[32m    End 🎉[0m │
-│[37m [0m[33m🌟 Star  [0m │[37m [0m[36m    →←↑↓     [0m │[37m [0m[32m   ⚡ Flash[0m │
-│[37m [0m[33m🎨 Art   [0m │[37m [0m[36m    ❤️💔💖    [0m │[37m [0m[32m    Done ✅[0m │
+│[37m [0m[33m🌟 Star  [0m │[37m [0m[36m    →←↑↓     [0m │[37m [0m[32m  ⚡ Flash[0m │
+│[37m [0m[33m🎨 Art   [0m │[37m [0m[36m    ❤️💔💖    [0m │[37m [0m[32m   Done ✅[0m │
 └───────────┴───────────────┴────────────┘"
 `;
 

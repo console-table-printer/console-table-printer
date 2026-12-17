@@ -42,11 +42,11 @@ exports[`Character Length Handling Tests should handle emojis in different colum
 `;
 
 exports[`Character Length Handling Tests should handle mixed emoji and text content 1`] = `
-"┌────────────────┬─────────────┬────────┐
-│[37m [0m[01m         title[0m │[37m [0m[01m    content[0m │[37m [0m[01mrating[0m │
-├────────────────┼─────────────┼────────┤
-│[37m [0m[37mCelebration 🎉[0m │[37m [0m[37mParty time![0m │[37m [0m[37m ⭐⭐⭐[0m │
+"┌────────────────┬─────────────┬─────────┐
+│[37m [0m[01m         title[0m │[37m [0m[01m    content[0m │[37m [0m[01m rating[0m │
+├────────────────┼─────────────┼─────────┤
+│[37m [0m[37mCelebration 🎉[0m │[37m [0m[37mParty time![0m │[37m [0m[37m⭐⭐⭐[0m │
 │[37m [0m[37m      Notes 📝[0m │[37m [0m[37m Take notes[0m │[37m [0m[37m   ⭐⭐[0m │
-│[37m [0m[37m     Special ✨[0m │[37m [0m[37m   Sparkles[0m │[37m [0m[37m     ⭐[0m │
-└────────────────┴─────────────┴────────┘"
+│[37m [0m[37m     Special ✨[0m │[37m [0m[37m   Sparkles[0m │[37m [0m[37m      ⭐[0m │
+└────────────────┴─────────────┴─────────┘"
 `;
