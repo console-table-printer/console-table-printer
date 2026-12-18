@@ -1,3 +1,9 @@
+## [2.16.3](https://github.com/console-table-printer/console-table-printer/compare/v2.16.2...v2.16.3) (2026-12-18)
+
+### Bug Fixes
+
+* refresh README screenshots from current render output ([#645](https://github.com/console-table-printer/console-table-printer/issues/645)) ([ae5fc3b](https://github.com/console-table-printer/console-table-printer/commit/ae5fc3b6d872aff380a6efe0ce06269addb62f6f))
+
 ## [2.16.2](https://github.com/console-table-printer/console-table-printer/compare/v2.16.1...v2.16.2) (2026-12-17)
 
 ### Bug Fixes
