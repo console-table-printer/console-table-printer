@@ -33,7 +33,7 @@ const tasks = [
 printTable(tasks);
 ```
 
-![Screenshot](https://cdn.jsdelivr.net/gh/console-table-printer/console-table-printer@main/static-resources/Example-1-basic.png)
+![Screenshot](https://cdn.jsdelivr.net/gh/console-table-printer/console-table-printer@main/static-resources/Example-1-basic-v2.png)
 
 ## 🚨🚨Announcement🚨🚨 Official documentation has moved [here](https://console-table.netlify.app/docs)
 
@@ -57,7 +57,7 @@ leaderboard.addRows([
 leaderboard.printTable();
 ```
 
-![Screenshot](https://cdn.jsdelivr.net/gh/console-table-printer/console-table-printer@main/static-resources/Example-2-instance.png)
+![Screenshot](https://cdn.jsdelivr.net/gh/console-table-printer/console-table-printer@main/static-resources/Example-2-instance-v2.png)
 
 You can also add color to your table like this:
 
@@ -72,7 +72,7 @@ p.addRow({ item: 'Salad', price: 6.99, rating: '3/5' }, { color: 'cyan' });
 p.printTable();
 ```
 
-![Screenshot](https://cdn.jsdelivr.net/gh/console-table-printer/console-table-printer@main/static-resources/Example-3-color.png)
+![Screenshot](https://cdn.jsdelivr.net/gh/console-table-printer/console-table-printer@main/static-resources/Example-3-color-v2.png)
 
 You can also configure column properties (color/alignment/title).
 
@@ -99,7 +99,7 @@ p.addRow({ id: 3, project: 'API Integration', status: 'Completed' }, { color: 'g
 p.printTable();
 ```
 
-![Screenshot](https://cdn.jsdelivr.net/gh/console-table-printer/console-table-printer@main/static-resources/Example-4-columns.png)
+![Screenshot](https://cdn.jsdelivr.net/gh/console-table-printer/console-table-printer@main/static-resources/Example-4-columns-v2.png)
 
 ## CLI
 
