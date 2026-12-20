@@ -11,7 +11,7 @@
 
 Print simple tables with colored rows in your console. It's useful when you want to present tables in console output using JS.
 
-![Feature demo](static-resources/demo.gif)
+<img src="static-resources/demo.gif" alt="Feature demo" width="660">
 
 ## Installation
 
