@@ -1,3 +1,9 @@
+## [2.16.4](https://github.com/console-table-printer/console-table-printer/compare/v2.16.3...v2.16.4) (2026-12-20)
+
+### Bug Fixes
+
+* release a new version of the package ([#650](https://github.com/console-table-printer/console-table-printer/issues/650)) ([2ce8697](https://github.com/console-table-printer/console-table-printer/commit/2ce869785415147971f3c5b04b7de3bc43ec26d5))
+
 ## [2.16.3](https://github.com/console-table-printer/console-table-printer/compare/v2.16.2...v2.16.3) (2026-12-18)
 
 ### Bug Fixes
