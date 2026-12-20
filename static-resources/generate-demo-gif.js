@@ -11,64 +11,83 @@ const CHROME =
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 const rows = [
-  { id: 1, product: 'Keyboard', price: 49, sold: 120, status: 'ok' },
-  { id: 2, product: 'Monitor', price: 229, sold: 45, status: 'low' },
-  { id: 3, product: 'Mouse', price: 19, sold: 310, status: 'ok' },
-  { id: 4, product: 'Webcam', price: 89, sold: 8, status: 'out' },
-  { id: 5, product: 'Headset', price: 75, sold: 96, status: 'ok' },
+  {
+    rank: 1,
+    item: 'Pizza',
+    price: 12.99,
+    orders: 1250,
+    rating: '5/5',
+    level: 'Master',
+  },
+  {
+    rank: 2,
+    item: 'Burger',
+    price: 8.99,
+    orders: 1180,
+    rating: '4/5',
+    level: 'Expert',
+  },
+  {
+    rank: 3,
+    item: 'Ramen',
+    price: 15.99,
+    orders: 1050,
+    rating: '5/5',
+    level: 'Advanced',
+  },
+  {
+    rank: 4,
+    item: 'Salad',
+    price: 6.99,
+    orders: 920,
+    rating: '3/5',
+    level: 'Intermediate',
+  },
 ];
-const rowColors = { ok: 'green', low: 'yellow', out: 'red' };
+const rowColors = {
+  Pizza: 'red',
+  Burger: 'green',
+  Ramen: 'yellow',
+  Salad: 'cyan',
+};
 
 // Each step adds one feature on top of the previous ones.
 const steps = [
-  ['Just your data', 'printTable(rows)', {}],
-  ['Title', "title: '🛒 Store Inventory'", { title: '🛒 Store Inventory' }],
+  ['Just your data', {}],
+  ['Title', { title: '🍔 Food Menu' }],
   [
     'Custom headers & alignment',
-    "{ name: 'product', title: 'Product Name', alignment: 'left' }",
     {
       columns: [
-        { name: 'id' },
-        { name: 'product', title: 'Product Name', alignment: 'left' },
+        { name: 'rank' },
+        { name: 'item', title: 'Dish', alignment: 'left' },
         { name: 'price', title: 'Price' },
-        { name: 'sold', title: 'Units Sold' },
-        { name: 'status', title: 'Stock', alignment: 'center' },
+        { name: 'orders', title: 'Orders' },
+        { name: 'rating', title: 'Rating', alignment: 'center' },
+        { name: 'level', title: 'Level', alignment: 'left' },
       ],
     },
   ],
-  ['Row colors', "table.addRow(row, { color: 'green' })", { colored: true }],
-  [
-    'Format values',
-    'transform: (value) => `$${value.toFixed(2)}`',
-    { format: true },
-  ],
+  ['Row colors', { colored: true }],
+  ['Format values', { format: true }],
   [
     'Computed columns',
-    "computedColumns: [{ name: 'Revenue', function: (r) => r.price * r.sold }]",
     {
       computedColumns: [
         {
           name: 'Revenue',
-          function: (r) => `$${(r.price * r.sold).toLocaleString('en-US')}`,
+          function: (r) =>
+            `$${Math.round(r.price * r.orders).toLocaleString('en-US')}`,
         },
       ],
     },
   ],
-  [
-    'Sorting',
-    'sort: (a, b) => b.sold - a.sold',
-    { sort: (a, b) => b.sold - a.sold },
-  ],
-  [
-    'Filtering',
-    "filter: (row) => row.status !== 'out'",
-    { filter: (row) => row.status !== 'out' },
-  ],
-  ['Hide columns', "disabledColumns: ['id']", { disabledColumns: ['id'] }],
-  ['Row separators', 'rowSeparator: true', { rowSeparator: true }],
+  ['Sorting by price', { sort: (a, b) => b.price - a.price }],
+  ['Filtering by rating', { filter: (row) => row.rating !== '3/5' }],
+  ['Hide columns', { disabledColumns: ['rank'] }],
+  ['Row separators', { rowSeparator: true }],
   [
     'Custom border style',
-    "style: { vertical: '║', headerTop: { left: '╔', other: '═', ... } }",
     {
       style: {
         headerTop: { left: '╔', mid: '╦', right: '╗', other: '═' },
@@ -93,7 +112,7 @@ const render = ({ colored, format, ...options }) => {
     table.addRow(
       row,
       colored
-        ? { color: rowColors[row.status], separator: options.rowSeparator }
+        ? { color: rowColors[row.item], separator: options.rowSeparator }
         : undefined
     )
   );
@@ -105,6 +124,7 @@ const ANSI_CSS = {
   31: 'color:#ff6b6b',
   32: 'color:#5fd38d',
   33: 'color:#f2d06b',
+  36: 'color:#56d4dd',
   37: 'color:#d8dee9',
 };
 
@@ -118,31 +138,28 @@ const toHtml = (text) =>
       return `<span style="${ANSI_CSS[code]}">`;
     });
 
-const page = ([label, code], table, i) => `<meta charset="utf-8">
+const page = (label, table) => `<meta charset="utf-8">
 <style>
-  body { margin: 0; padding: 24px; background: #1e222a; color: #d8dee9;
+  body { margin: 0; padding: 20px; background: #1e222a; color: #d8dee9;
          font: 15px/1.17 Menlo, monospace; }
-  h1 { margin: 0 0 8px; font-size: 20px; color: #fff; }
-  h1 small { float: right; font-size: 14px; color: #6b7385; }
-  code { display: block; margin-bottom: 20px; color: #7fb4ff; font: inherit; }
+  h1 { margin: 0 0 14px; font-size: 20px; color: #fff; text-align: center; }
   pre { margin: 0; font: inherit; width: max-content; margin-inline: auto; }
 </style>
-<h1>${label}<small>${i + 1}/${steps.length}</small></h1>
-<code>${toHtml(code)}</code>
+<h1>${label}</h1>
 <pre>${toHtml(table)}</pre>`;
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'table-gif-'));
 let options = {};
 steps.forEach((step, i) => {
-  options = { ...options, ...step[2] };
+  options = { ...options, ...step[1] };
   const html = path.join(dir, `${i}.html`);
-  fs.writeFileSync(html, page(step, render(options), i));
+  fs.writeFileSync(html, page(step[0], render(options)));
   execFileSync(
     CHROME,
     [
       '--headless',
       '--hide-scrollbars',
-      '--window-size=760,440',
+      '--window-size=700,290',
       `--screenshot=${path.join(dir, `frame-${String(i).padStart(2, '0')}.png`)}`,
       `file://${html}`,
     ],
