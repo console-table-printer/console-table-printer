@@ -13,6 +13,7 @@ module.exports = [
       '**/*.test.js',
       '**/test/**',
       'eslint.config.js',
+      'static-resources/**',
     ],
   },
   ...tseslint.config(

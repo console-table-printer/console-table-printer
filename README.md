@@ -11,6 +11,8 @@
 
 Print simple tables with colored rows in your console. It's useful when you want to present tables in console output using JS.
 
+![Feature demo](https://cdn.jsdelivr.net/gh/console-table-printer/console-table-printer@main/static-resources/demo.gif)
+
 ## Installation
 
 ```bash
