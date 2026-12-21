@@ -14,6 +14,8 @@ import {
   cellText,
   createHeaderAsRow,
   createRow,
+  sanitizeText,
+  transformCell,
   getWidthLimitedColumnsArray,
   renderTableHorizontalBorders,
 } from '../utils/table-helpers';
@@ -106,16 +108,10 @@ const transformRow = (row: Row, columns: Column[]): Row => {
     ...row,
     text: { ...row.text },
   };
-  const transforms: Dictionary = {};
-  columns
-    .filter((c) => {
-      return !!c.transform;
-    })
-    .forEach((c) => {
-      transforms[c.name] = c.transform;
-    });
-  Object.keys(transforms).forEach((t) => {
-    transformedRow.text[t] = transforms[t](transformedRow.text[t]);
+  columns.forEach((c) => {
+    transformedRow.text[c.name] = c.transform
+      ? transformCell(row.text[c.name], c.transform)
+      : sanitizeText(cellText(row.text[c.name]));
   });
   return transformedRow;
 };
@@ -158,7 +154,7 @@ const renderTableTitle = (table: TableInternal): string[] => {
   };
 
   const titleWithPadding = textWithPadding(
-    table.title as string,
+    sanitizeText(table.title as string),
     DEFAULT_HEADER_ALIGNMENT,
     getTableWidth()
   );
