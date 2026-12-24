@@ -11,7 +11,7 @@
 
 Print simple tables with colored rows in your console. It's useful when you want to present tables in console output using JS.
 
-<img src="static-resources/demo-v2.gif" alt="Feature demo" width="660">
+<img src="static-resources/demo-v3.gif" alt="Animated demo: the same JSON data printed as a table in different styles" width="560">
 
 ## Installation
 
