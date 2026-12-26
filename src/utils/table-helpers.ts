@@ -14,15 +14,51 @@ import {
 
 const max = (a: number, b: number) => Math.max(a, b);
 
+// strips C0/C1 control chars (ESC, BEL, ...) from displayed input so it cannot inject terminal sequences;
+// \r\n and \r become \n for multiline cells. Transform output is never sanitized, so it can still color.
+// shortcut: transforms receive object values unsanitized, so their output is cleaned instead of colored
+// eslint-disable-next-line no-control-regex
+const CONTROL_CHARS = /[\x00-\x09\x0b-\x1f\x7f-\x9f]/g;
+export const sanitizeText = (text: string): string =>
+  text.replace(/\r\n?/g, '\n').replace(CONTROL_CHARS, '');
+
+// raw value handed to a transform: strings are cleaned, other values pass through unchanged
+export const sanitizeInput = (text: CellValue): CellValue =>
+  typeof text === 'string' ? sanitizeText(text) : text;
+
 // takes any input that is given by user and converts to string
 export const cellText = (text: CellValue): string =>
   text === undefined || text === null ? '' : `${text}`;
+
+// strips control chars but keeps SGR color codes (ESC [ ... m), so transform colors survive
+const stripControlKeepColors = (text: string): string =>
+  text.replace(
+    // eslint-disable-next-line no-control-regex
+    /(\x1b\[[\d;]*m)|[\x00-\x09\x0b-\x1f\x7f-\x9f]/g,
+    (m, sgr) => sgr ?? ''
+  );
+
+// runs a column transform; object and array cells are stringified by transforms, so their output
+// is cleaned (colors kept), while primitive output is untouched
+export const transformCell = (
+  text: CellValue,
+  transform: Valuetransform
+): CellValue => {
+  const out = transform(sanitizeInput(text));
+  if (typeof text !== 'object' || text === null || out == null) {
+    return out;
+  }
+  return stripControlKeepColors(`${out}`);
+};
 
 // evaluate cell text with defined transform
 export const evaluateCellText = (
   text: CellValue,
   transform?: Valuetransform
-): string => (transform ? `${transform(text)}` : cellText(text));
+): string =>
+  transform
+    ? `${transformCell(text, transform)}`
+    : sanitizeText(cellText(text));
 
 export interface RowOptionsRaw {
   color?: string;
@@ -108,7 +144,10 @@ export const findLenOfColumn = (
     // if others cant fit find the max word length so that at least the table can be printed
     length = max(
       length,
-      max(column.maxLen, biggestWordInSentence(columnTitle, charLength))
+      max(
+        column.maxLen,
+        biggestWordInSentence(sanitizeText(columnTitle), charLength)
+      )
     );
     length = rows.reduce(
       (acc, row) =>
@@ -124,7 +163,10 @@ export const findLenOfColumn = (
     return length;
   }
 
-  length = max(length, findWidthInConsole(columnTitle, charLength));
+  length = max(
+    length,
+    findWidthInConsole(sanitizeText(columnTitle), charLength)
+  );
 
   rows.forEach((row) => {
     length = max(
@@ -158,7 +200,7 @@ export const createHeaderAsRow = (
   const headerColor: COLOR = DEFAULT_HEADER_FONT_COLOR;
   const row: Row = createRowFn(headerColor, {}, false);
   columns.forEach((column) => {
-    row.text[column.name] = column.title;
+    row.text[column.name] = sanitizeText(column.title);
   });
   return row;
 };

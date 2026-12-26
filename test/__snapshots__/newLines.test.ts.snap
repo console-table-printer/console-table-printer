@@ -27,10 +27,8 @@ exports[`Newline Character Handling should handle different types of line breaks
 │[37m [0m[01munix_style[0m │[37m [0m[01mwindows_style[0m │[37m [0m[01mmac_style[0m │
 ├────────────┼───────────────┼───────────┤
 │[37m [0m[37m    Line 1[0m │[37m [0m[37m       Line 1[0m │[37m [0m[37m   Line 1[0m │
-│[37m [0m[37m    Line 2[0m │[37m [0m[37m             [0m │[37m [0m[37m   Line 2[0m │
-│[37m [0m[37m    Line 3[0m │[37m [0m[37m       Line 2[0m │[37m [0m[37m   Line 3[0m │
-│[37m [0m[37m          [0m │[37m [0m[37m             [0m │[37m [0m[37m         [0m │
-│[37m [0m[37m          [0m │[37m [0m[37m       Line 3[0m │[37m [0m[37m         [0m │
+│[37m [0m[37m    Line 2[0m │[37m [0m[37m       Line 2[0m │[37m [0m[37m   Line 2[0m │
+│[37m [0m[37m    Line 3[0m │[37m [0m[37m       Line 3[0m │[37m [0m[37m   Line 3[0m │
 └────────────┴───────────────┴───────────┘"
 `;
 

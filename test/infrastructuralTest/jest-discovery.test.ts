@@ -169,6 +169,7 @@ describe('Jest Test Discovery', () => {
     'src/internalTable/table-pre-processors.test.ts',
     'src/internalTable/input-converter.test.ts',
     'src/utils/table-helpers.test.ts',
+    'src/utils/table-helpers.sanitize.test.ts',
     'src/utils/console-utils.test.ts',
     'src/utils/colored-console-line.test.ts',
     'src/utils/string-utils.test.ts',
