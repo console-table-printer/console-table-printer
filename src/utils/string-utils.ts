@@ -48,7 +48,11 @@ export const textWithPadding = (
 
   // handle edge cases where the text size is larger than the column length
   if (columnLen < curTextSize) {
-    const splittedLines = splitTextIntoTextsOfMinLen(text, columnLen);
+    const splittedLines = splitTextIntoTextsOfMinLen(
+      text,
+      columnLen,
+      charLength
+    );
     if (splittedLines.length === 1) {
       return text;
     }
