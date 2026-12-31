@@ -160,7 +160,8 @@ const renderTableTitle = (table: TableInternal): string[] => {
   const titleWithPadding = textWithPadding(
     table.title as string,
     DEFAULT_HEADER_ALIGNMENT,
-    getTableWidth()
+    getTableWidth(),
+    table.charLength
   );
   const styledText = new ColoredConsoleLine(table.colorMap);
   styledText.addCharsWithColor(DEFAULT_HEADER_FONT_COLOR, titleWithPadding);
@@ -193,7 +194,8 @@ const renderTableHeaders = (table: TableInternal): string[] => {
       table.columns,
       row,
       table.colorMap,
-      true
+      true,
+      table.charLength
     )
   );
 

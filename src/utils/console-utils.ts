@@ -11,15 +11,33 @@ export const findWidthInConsole = (
   charLength?: CharLengthDict
 ): number => {
   let strLen = 0;
-  str = stripAnsi(str);
+  let segments = [stripAnsi(str)];
   if (charLength) {
-    Object.entries(charLength).forEach(([key, value]) => {
-      // count appearance of the key in the string and remove from original string
-      const regex = new RegExp(key, 'g');
-      strLen += (str.match(regex) || []).length * value;
-      str = str.replace(key, '');
-    });
+    Object.entries(charLength)
+      .sort(([keyA], [keyB]) => keyB.length - keyA.length)
+      .forEach(([key, value]) => {
+        if (!key) {
+          return;
+        }
+        const nextSegments: string[] = [];
+        segments.forEach((segment) => {
+          if (!segment.includes(key)) {
+            nextSegments.push(segment);
+            return;
+          }
+          const parts = segment.split(key);
+          strLen += (parts.length - 1) * value;
+          parts.forEach((part) => {
+            if (part) {
+              nextSegments.push(part);
+            }
+          });
+        });
+        segments = nextSegments;
+      });
   }
-  strLen += wcswidth(str);
+  segments.forEach((segment) => {
+    strLen += wcswidth(segment);
+  });
   return strLen;
 };

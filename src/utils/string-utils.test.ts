@@ -32,4 +32,10 @@ describe('Example: Print a simple Table with cell colors', () => {
       ' How are\n    you?'
     );
   });
+
+  it('should pass charLength when wrapping overflowing text in textWithPadding', () => {
+    expect(textWithPadding('❤️ aa', 'left', 4, { '❤️': 2 })).toEqual(
+      '❤️  \naa  '
+    );
+  });
 });

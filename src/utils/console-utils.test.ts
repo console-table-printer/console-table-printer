@@ -24,6 +24,23 @@ describe('Console Width Calculation', () => {
     expect(findWidthInConsole('abc', { a: 2 })).toBe(4);
   });
 
+  it('Character length test: Repeated occurrences of overridden characters', () => {
+    expect(findWidthInConsole('⭐⭐⭐', { '⭐': 1 })).toBe(3);
+    expect(findWidthInConsole('aaa', { a: 2 })).toBe(6);
+    expect(findWidthInConsole('✅ ✅', { '✅': 2 })).toBe(5);
+  });
+
+  it('Character length test: Literal keys with regex metacharacters and empty key', () => {
+    expect(findWidthInConsole('a+b+c', { '+': 2 })).toBe(7);
+    expect(findWidthInConsole('a.b', { '.': 2 })).toBe(4);
+    expect(findWidthInConsole('abc', { '': 5 })).toBe(3);
+  });
+
+  it('Character length test: Overlapping keys prefer longer sequences without cross-segment matches', () => {
+    expect(findWidthInConsole('❤️', { '❤': 1, '❤️': 2 })).toBe(2);
+    expect(findWidthInConsole('acdb', { cd: 2, ab: 5 })).toBe(4);
+  });
+
   it('Bold italic etc.', () => {
     expect(stripAnsi('\u001b[1mHelloWorld\u001b[0m')).toBe('HelloWorld');
     expect(stripAnsi('\u001b[4mHelloWorld\u001b[0m')).toBe('HelloWorld');
